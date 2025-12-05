@@ -426,3 +426,42 @@ Displays a green progress bar instead of text. Useful for "XP" style stats.
   "color": "green"
 }
 ```
+
+## Item Model Overrides
+**File:** `assets/minecraft/models/item/<item_name>.json`
+
+Memento automatically exposes all tracked stats as Item Predicates (Model Overrides). This allows you to change the texture or model of an item dynamically as a stat increases.
+
+### Predicate Format
+The predicate key is the ResourceLocation of the stat.
+
+* **Built-in Stats:** `memento:blocks_broken`, `memento:entities_killed`, etc.
+
+* **Custom Stats:** use your custom stat ID `mypack:my_stat` 
+
+### Example: Evolving Sword
+This `diamond_sword.json` model changes texture at 100, 500, and 1000 kills.
+
+```JSON
+{
+  "parent": "item/handheld",
+  "textures": {
+    "layer0": "item/diamond_sword"
+  },
+  "overrides": [
+    {
+      "predicate": { "memento:entities_killed": 100 },
+      "model": "item/diamond_sword_bloodied_1"
+    },
+    {
+      "predicate": { "memento:entities_killed": 500 },
+      "model": "item/diamond_sword_bloodied_2"
+    },
+    {
+      "predicate": { "memento:entities_killed": 1000 },
+      "model": "item/diamond_sword_master"
+    }
+  ]
+}
+```
+**Note:** The value in the predicate is the **Raw Value**. If you use a factor in your Stat Definition (e.g. `0.01` for distance), you must still use the raw internal number (cm) here.
