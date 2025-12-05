@@ -2,7 +2,7 @@
 
 Memento uses a robust data-driven system to control almost every aspect of its mechanics. This allows modpack creators and data pack authors to deeply customize how stats interact with the world.
 
-All JSON files should be placed in `data/<namespace>/memento/<folder>/`.
+All JSON files should be placed in `data/<namespace>/<folder>/`.
 
 ## Common Fields
 Most systems now support the `items` field for efficient filtering.
@@ -24,7 +24,7 @@ Controls the visual appearance of an item (Glint/Rarity) based on its stats.
 | `items` | Tag/List (Optional) | Restricts this rule to specific items. |
 
 **Example:**
-```json
+```JSON
 {
   "stat": "memento:entities_killed",
   "min_value": 1000,
@@ -53,7 +53,7 @@ Dynamically adds Attribute Modifiers (like Attack Damage, Speed, Health) to an i
 | `items` | Tag/List (Optional) | A list of items or a Tag (e.g., `#minecraft:pickaxes`) to restrict this rule to. |
 
 **Example:**
-```json
+```JSON
 {
   "stat": "memento:blocks_broken",
   "attribute": "minecraft:player.block_break_speed",
@@ -91,7 +91,7 @@ The `parameters` object supports different fields depending on the `action` used
 | `lightning` | None | Spawns a lightning bolt at the target/location. |
 
 **Example:**
-```json
+```JSON
 {
   "trigger": "attack",
   "action": "lightning",
@@ -122,7 +122,7 @@ Applies Potion Effects to the user or their target when specific actions occur a
 | `items` | Tag/List (Optional) | A list of items or a Tag (e.g., `#minecraft:armors`) to restrict this rule to. |
 
 **Example:**
-```json
+```JSON
 {
   "stat": "memento:damage_taken",
   "min_value": 1000,
@@ -150,7 +150,7 @@ Dynamically sets enchantment levels on an item when specific stat thresholds are
 | `items` | Tag/List (Optional) | A list of items or a Tag (e.g., `#minecraft:swords`) to restrict this rule to. |
 
 **Example:**
-```json
+```JSON
 {
   "stat": "memento:entities_killed",
   "min_value": 500,
@@ -209,7 +209,7 @@ Rewards for achieving specific values across MULTIPLE stats simultaneously.
 | `items` | Tag/List (Optional) | Restricts this synergy to specific items. |
 
 **Example:**
-```json
+```JSON
 {
   "id": "mypack:master_miner",
   "requirements": {
