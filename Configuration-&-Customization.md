@@ -219,3 +219,163 @@ Rewards for achieving specific values across MULTIPLE stats simultaneously.
   "title": {"text": "Sky Miner", "color": "aqua"},
   "items": "#minecraft:pickaxes"
 }
+```
+
+## Projectile Logic
+**Folder:** `stat_projectile_logic`
+
+Modifies arrow/projectile physics and damage calculations based on the stats of the weapon used to fire them.
+
+| Field | Type | Description |
+|---|---|---|
+| `stat` | ResourceLocation | The stat ID to check on the weapon. |
+| `min_value` | Long | The minimum stat value required to activate these modifiers. |
+| `velocity_multiplier` | Double (Optional) | Multiplies the projectile's speed. Default: `1.0`. |
+| `inaccuracy_modifier` | Double (Optional) | Multiplies the projectile's spread/inaccuracy. Lower values mean higher accuracy. Default: `1.0`. |
+| `damage_multiplier` | Double (Optional) | Multiplies the base damage of the projectile. Default: `1.0`. |
+| `items` | Tag/List (Optional) | A list of items or a Tag (e.g., `#minecraft:bows`) to restrict this rule to. |
+
+**Example:**
+```JSON
+{
+  "stat": "memento:shots_fired",
+  "min_value": 500,
+  "velocity_multiplier": 1.5,
+  "inaccuracy_modifier": 0.5,
+  "items": "#minecraft:bows"
+}
+```
+
+## Repair Caps
+**Folder:** `stat_repair_caps`
+
+Caps the anvil "Repair Cost" to prevent the "Too Expensive!" message, allowing items to be repaired indefinitely once they reach a certain stat threshold.
+
+| Field | Type | Description |
+|---|---|---|
+| `stat` | ResourceLocation | The stat to check. |
+| `min_value` | Long | The minimum stat value required to activate the cap. |
+| `repair_cost_cap` | Integer (Optional) | The maximum repair cost level allowed. Default: `15`. |
+| `items` | Tag/List (Optional) | A list of items or a Tag (e.g., `#minecraft:tools`) to restrict this rule to. |
+
+**Example:**
+```JSON
+{
+  "stat": "memento:blocks_broken",
+  "min_value": 2000,
+  "repair_cost_cap": 30,
+  "items": "#minecraft:pickaxes"
+}
+```
+
+## Usage Speed
+**Folder:** `stat_usage_speeds`
+
+Modifies how fast an item is used (e.g., Bow draw speed, Eating speed) based on its stats.
+
+| Field | Type | Description |
+|---|---|---|
+| `stat` | ResourceLocation | The stat ID to check on the item. |
+| `min_value` | Long | The minimum stat value required to apply the speed modifier. |
+| `multiplier` | Double | The multiplier for the usage duration. Lower values = faster usage (e.g., `0.5` cuts draw time in half). |
+| `items` | Tag/List (Optional) | A list of items or a Tag (e.g., `#minecraft:bows`) to restrict this rule to. |
+
+**Example:**
+```JSON
+{
+  "stat": "memento:shots_fired",
+  "min_value": 1000,
+  "multiplier": 0.75,
+  "items": "#minecraft:bows"
+}
+```
+
+## Stat Decay
+**Folder:** `stat_decay`
+
+Reduces stats automatically over time, on death, or on repair.
+
+| Field | Type | Description |
+|---|---|---|
+| `trigger` | String | `tick`, `death`, `repair`. |
+| `stat` | ResourceLocation | The stat to decay. |
+| `operation` | String | `subtract` or `multiply`. |
+| `value` | Double | Amount to subtract or multiply by. |
+| `frequency` | Integer (Optional) | How often to tick (if trigger is `tick`). |
+| `items` | Tag/List (Optional) | Restricts to specific items. |
+
+---
+
+## Requirements (Restrictions)
+**Folder:** `stat_requirements`
+
+Prevents item usage unless stats are met.
+
+| Field | Type | Description |
+|---|---|---|
+| `restricted_item` | Item Predicate | The item being restricted. |
+| `stat` | ResourceLocation | The required stat. |
+| `min` | Long | Minimum value required to use the item. |
+| `scope` | String (Optional) | `self` (stat on the item) or `inventory` (stat on *any* item in inv). |
+| `failure_message` | String (Optional) | Translation key for error message. |
+| `items` | Tag/List (Optional) | Optimization to index rules. Matches `restricted_item`. |
+
+---
+
+## Stat Tiers
+**Folder:** `stat_tiers`
+
+Allows items to harvest blocks of higher tiers (e.g., Wood Pickaxe mining Obsidian) if stats are high enough.
+
+| Field | Type | Description |
+|---|---|---|
+| `item` | Item Predicate | The tool. |
+| `stat` | ResourceLocation | The stat to check. |
+| `threshold` | Long | Minimum value. |
+| `tier_override` | String | Tier name: `wood`, `stone`, `iron`, `diamond`, `netherite`. |
+| `items` | Tag/List (Optional) | Optimization to index rules. |
+
+---
+
+## Transfer Filters
+**Folder:** `stat_transfer_filters`
+
+Controls which stats are allowed to be siphoned into or applied from Memento Crystals in a crafting grid.
+
+| Field | Type | Description |
+|---|---|---|
+| `item` | Item Predicate | The tool being interacting with. |
+| `allowed_stats` | List<ID> (Optional) | Whitelist of stats. |
+| `banned_stats` | List<ID> (Optional) | Blacklist of stats. |
+| `items` | Tag/List (Optional) | Optimization to index rules. |
+
+---
+
+## Stat Triggers
+**Folder:** `stat_triggers`
+
+Defines custom ways to increment stats beyond the hardcoded defaults.
+
+| Field | Type | Description |
+|---|---|---|
+| `type` | String | `block_break`, `entity_kill`, `item_use`, `block_place`. |
+| `stat` | ResourceLocation | The stat to increment. |
+| `amount` | Long (Optional) | Amount to add. Default: 1. |
+| `item` | Item Predicate (Optional) | The tool required. |
+| `block` | Block Predicate (Optional) | For break/place triggers. |
+| `target` | Entity Predicate (Optional) | For kill triggers. |
+| `items` | Tag/List (Optional) | Optimization to index rules. Matches `item`. |
+
+---
+
+## Stat Mastery
+**Folder:** `stat_mastery`
+
+Prevents durability damage once a stat reaches a certain threshold.
+
+| Field | Type | Description |
+|---|---|---|
+| `stat` | ResourceLocation | The stat to check. |
+| `value` | Long | The threshold required for mastery. |
+| `prevent_damage` | Boolean (Optional) | If true, item takes 0 damage. Default: true. |
+| `items` | Tag/List (Optional) | Restricts to specific items. |
