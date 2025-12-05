@@ -379,3 +379,39 @@ Prevents durability damage once a stat reaches a certain threshold.
 | `value` | Long | The threshold required for mastery. |
 | `prevent_damage` | Boolean (Optional) | If true, item takes 0 damage. Default: true. |
 | `items` | Tag/List (Optional) | Restricts to specific items. |
+
+
+# Client Configuration (Resource Packs)
+
+Memento allows Resource Pack authors to customize how stats are displayed in tooltips and even change the item model based on stat values (e.g., a sword that gets bloodier the more kills it has).
+
+All JSON files for **Stat Definitions** should be placed in `assets/<namespace>/stat_definitions/`.
+
+---
+
+## Stat Definitions
+**Folder:** `assets/<namespace>/stat_definitions`
+
+Controls the formatting, coloring, and display mode (Text vs. Bar) of stats in item tooltips.
+
+| Field | Type | Description |
+|---|---|---|
+| `type` | String (Optional) | The formatting style: `integer`, `decimal`, or `time`. Default: `integer`. |
+| `factor` | Double (Optional) | A multiplier applied to the raw value before display. Useful for converting cm to meters (`0.01`). Default: `1.0`. |
+| `suffix` | String (Optional) | Text appended to the value (e.g., `"m"`, `" HP"`). |
+| `color` | String (Optional) | The color of the text value. Uses standard Minecraft color names (`red`, `gold`, `aqua`, etc.). |
+| `display_mode` | String (Optional) | `text` (standard lines) or `bar` (durability-style bar). Default: `text`. |
+| `max_value` | Double (Optional) | Required if `display_mode` is `bar`. Defines what value represents 100% progress. |
+| `icon` | ResourceLocation (Optional) | Item ID to use as an icon when the player toggles **Compact Mode** (`Z` key). |
+
+### Example: Decimal (Distance)
+Displays "Distance Flown: 150.5m" in Aqua.
+```JSON
+{
+  "type": "decimal",
+  "factor": 0.01,
+  "suffix": "m",
+  "color": "aqua",
+  "icon": "minecraft:elytra"
+}
+```
