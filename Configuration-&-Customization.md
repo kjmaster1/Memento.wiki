@@ -10,6 +10,32 @@ Most systems now support the `items` field for efficient filtering.
 
 ---
 
+## Stat Behaviors
+**Folder:** `stat_behaviors`
+
+Defines how a specific stat behaves when two items are combined (e.g., in an Anvil or via the Stat Transfer recipe). This controls the mathematical logic for merging history.
+
+If no behavior file is defined for a stat, it defaults to `sum`.
+
+| Field | Type | Description |
+|---|---|---|
+| `stat` | ResourceLocation | The stat ID to configure. |
+| `merge_strategy` | String | How values combine: `sum`, `max`, `min`, `average`. Default: `sum`. |
+
+### Merge Strategies
+* **`sum`**: Adds the values together. Used for cumulative stats like "Blocks Broken" or "Damage Taken".
+* **`max`**: Takes the higher of the two values. Used for record-keeping stats like "Longest Shot".
+* **`min`**: Takes the lower of the two values. Used for "Best Time" records (if 0 is not the default).
+* **`average`**: Calculates a weighted average based on the number of events recorded. Used for "Average Damage".
+
+**Example:**
+```JSON
+{
+  "stat": "memento:longest_shot",
+  "merge_strategy": "max"
+}
+```
+
 ## Visual Prestige
 **Folder:** `stat_visual_prestige`
 
