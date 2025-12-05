@@ -415,3 +415,14 @@ Displays "Distance Flown: 150.5m" in Aqua.
   "icon": "minecraft:elytra"
 }
 ```
+
+### Example: Progress Bar
+Displays a green progress bar instead of text. Useful for "XP" style stats.
+
+```JSON
+{
+  "display_mode": "bar",
+  "max_value": 1000,
+  "color": "green"
+}
+```
