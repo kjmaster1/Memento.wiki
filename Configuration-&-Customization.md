@@ -2,7 +2,7 @@
 
 Memento uses a robust data-driven system to control almost every aspect of its mechanics. This allows modpack creators and data pack authors to deeply customize how stats interact with the world.
 
-All JSON files should be placed in `data/<namespace>/<folder>/`.
+All JSON files should be placed in `data/<namespace>/memento/<folder>/`.
 
 ## Common Fields
 Most systems now support the `items` field for efficient filtering.
@@ -411,12 +411,12 @@ Prevents durability damage once a stat reaches a certain threshold.
 
 Memento allows Resource Pack authors to customize how stats are displayed in tooltips and even change the item model based on stat values (e.g., a sword that gets bloodier the more kills it has).
 
-All JSON files for **Stat Definitions** should be placed in `assets/<namespace>/stat_definitions/`.
+All JSON files for **Stat Definitions** should be placed in `assets/<namespace>/memento/stat_definitions/`.
 
 ---
 
 ## Stat Definitions
-**Folder:** `assets/<namespace>/stat_definitions`
+**Folder:** `stat_definitions`
 
 Controls the formatting, coloring, and display mode (Text vs. Bar) of stats in item tooltips.
 
